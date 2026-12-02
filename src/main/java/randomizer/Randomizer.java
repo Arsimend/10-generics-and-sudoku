@@ -1,6 +1,8 @@
 package randomizer;
 
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  * This class provides utility methods for getting random elements from lists,
@@ -35,10 +37,11 @@ public class Randomizer<Type> {
      * @param list a non-empty list
      * @return a random element from the list
      */
-    public String getRandom(List<String> list) {
+    public Type getRandom(List<Type> list) {
         // you can assume that the given list is not empty
 
-        return null; // TODO: implement this method
+        int index = (int) (Math.random() * list.size());
+        return list.get(index);
     }
 
     /**
@@ -48,8 +51,10 @@ public class Randomizer<Type> {
      *
      * @param list the list to be shuffled (possibly empty)
      */
-    public void shuffle(List<String> list) {
+    public void shuffle(List<Type> list) {
         // TODO: implement this method
+
+        Collections.shuffle(list);
     }
 
     /**
@@ -59,10 +64,13 @@ public class Randomizer<Type> {
      * @param list a list of elements (possibly empty)
      * @return a copy of the list with elements in random order
      */
-    public List<String> getShuffled(List<String> list) {
+    public List<Type> getShuffled(List<Type> list) {
         // hint: you can potentially use the shuffle method you implemented earlier...
 
-        return null; // TODO: implement this method
+        List<Type> copy = new ArrayList<>(list);
+        shuffle(copy);
+
+        return copy;
     }
 
     /**
@@ -75,9 +83,16 @@ public class Randomizer<Type> {
      * @param sampleSize the size of the sample
      * @return a random sample of the given size from the list
      */
-    public List<String> getRandomSample(List<String> list, int sampleSize) {
+    public List<Type> getRandomSample(List<Type> list, int sampleSize) {
         // You can assume that the sample size is never larger than the list size.
 
-        return null; // TODO: implement this method
+        List<Type> copy = getShuffled(list);
+        List<Type> sample = new ArrayList<>();
+
+        for (int i = 0; i < sampleSize; i++) {
+            sample.add(copy.get(i));
+        }
+
+        return sample;
     }
 }

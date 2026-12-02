@@ -55,7 +55,35 @@ public class Sudoku {
          */
 
         // TODO: use the board object to check if the given number can be placed
-        throw new IllegalArgumentException();
+
+        if (row < 0 || row > 8 || col < 0 || col > 8 ||
+                number < 1 || number > 9) {
+            throw new IllegalArgumentException();
+        }
+
+        for (int i = 0; i < 9; i++) {
+            if (i != col && Integer.valueOf(number).equals(board.get(row, i))) {
+                throw new IllegalArgumentException();
+            }
+
+            if (i != row && Integer.valueOf(number).equals(board.get(i, col))) {
+                throw new IllegalArgumentException();
+            }
+        }
+
+        int startRow = row / 3 * 3;
+        int startCol = col / 3 * 3;
+
+        for (int i = startRow; i < startRow + 3; i++) {
+            for (int j = startCol; j < startCol + 3; j++) {
+                if ((i != row || j != col) &&
+                        Integer.valueOf(number).equals(board.get(i, j))) {
+                    throw new IllegalArgumentException();
+                }
+            }
+        }
+
+        board.set(row, col, number);
     }
 
     /**
@@ -69,7 +97,11 @@ public class Sudoku {
     public Integer getNumber(int row, int col) throws IllegalArgumentException {
         // TODO: use the board object to get the number in the given row and column
 
-        return null; // TODO: implement this method
+        if (row < 0 || row > 8 || col < 0 || col > 8) {
+            throw new IllegalArgumentException();
+        }
+
+        return board.get(row, col);
     }
 
     /**
@@ -79,7 +111,39 @@ public class Sudoku {
      * @return true if the board is solved, false otherwise
      */
     public boolean isSolved() {
-        return false; // TODO: implement this method
+        for (int row = 0; row < 9; row++) {
+            for (int col = 0; col < 9; col++) {
+                Integer number = board.get(row, col);
+
+                if (number == null || number < 1 || number > 9) {
+                    return false;
+                }
+
+                for (int i = 0; i < 9; i++) {
+                    if (i != col && number.equals(board.get(row, i))) {
+                        return false;
+                    }
+
+                    if (i != row && number.equals(board.get(i, col))) {
+                        return false;
+                    }
+                }
+
+                int startRow = row / 3 * 3;
+                int startCol = col / 3 * 3;
+
+                for (int i = startRow; i < startRow + 3; i++) {
+                    for (int j = startCol; j < startCol + 3; j++) {
+                        if ((i != row || j != col) &&
+                                number.equals(board.get(i, j))) {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -106,18 +170,33 @@ public class Sudoku {
     @Override
     public String toString() {
         // TODO: Build the string representation of the Sudoku in the correct format
-        return """
-                ? ? ? | ? ? ? | ? ? ?
-                ? ? ? | ? ? ? | ? ? ?
-                ? ? ? | ? ? ? | ? ? ?
-                ------ ------- ------
-                ? ? ? | ? ? ? | ? ? ?
-                ? ? ? | ? ? ? | ? ? ?
-                ? ? ? | ? ? ? | ? ? ?
-                ------ ------- ------
-                ? ? ? | ? ? ? | ? ? ?
-                ? ? ? | ? ? ? | ? ? ?
-                ? ? ? | ? ? ? | ? ? ?
-                """;
+
+        String result = "";
+
+        for (int row = 0; row < 9; row++) {
+            for (int col = 0; col < 9; col++) {
+                Integer number = board.get(row, col);
+
+                if (number == null) {
+                    result += ".";
+                } else {
+                    result += number;
+                }
+
+                if (col == 2 || col == 5) {
+                    result += " | ";
+                } else if (col < 8) {
+                    result += " ";
+                }
+            }
+
+            result += "\n";
+
+            if (row == 2 || row == 5) {
+                result += "------ ------- ------\n";
+            }
+        }
+
+        return result;
     }
 }
